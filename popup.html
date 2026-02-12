@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DScript</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
+      background: #0d0d0d;
+      color: #f1f1f1;
+      width: 420px;
+      min-height: 480px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---- HEADER ---- */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px 12px;
+      background: linear-gradient(180deg, #141414, #0d0d0d);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand img {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+    }
+
+    .brand h1 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .version {
+      font-size: 10px;
+      color: #a855f7;
+      background: rgba(168, 85, 247, 0.12);
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .settings-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: none;
+      color: #888;
+      font-size: 18px;
+      cursor: pointer;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .settings-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    /* ---- TABS ---- */
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 0 20px;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 12px 8px;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: #888;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .tab:hover {
+      color: #ccc;
+    }
+
+    .tab.active {
+      color: #3ea6ff;
+      border-bottom-color: #3ea6ff;
+    }
+
+    .tab.tab-ai.active {
+      color: #a855f7;
+      border-bottom-color: #a855f7;
+    }
+
+    /* ---- TAB PANELS ---- */
+    .tab-panel {
+      display: none;
+      padding: 16px 20px;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* ---- EMPTY STATE ---- */
+    .empty {
+      text-align: center;
+      padding: 36px 16px;
+    }
+
+    .empty img {
+      width: 80px;
+      height: 80px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      opacity: 0.8;
+    }
+
+    .empty h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #ddd;
+      margin-bottom: 6px;
+    }
+
+    .empty p {
+      font-size: 12px;
+      color: #777;
+      line-height: 1.6;
+    }
+
+    /* ---- VIDEO INFO ---- */
+    .video-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .video-card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #eee;
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .video-card-meta {
+      display: flex;
+      gap: 16px;
+      font-size: 11px;
+      color: #777;
+    }
+
+    .video-card-meta span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* ---- TRANSCRIPT BOX ---- */
+    .transcript-box {
+      background: #121212;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      max-height: 260px;
+      overflow-y: auto;
+      padding: 14px 16px;
+      font-size: 12px;
+      line-height: 1.8;
+      color: #ccc;
+      margin-bottom: 14px;
+    }
+
+    .transcript-box::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .transcript-box::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .transcript-box::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 3px;
+    }
+
+    .ts {
+      color: #3ea6ff;
+      font-weight: 600;
+      font-size: 10px;
+      font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+      margin-right: 6px;
+      opacity: 0.85;
+    }
+
+    /* ---- SUMMARY BOX ---- */
+    .summary-box {
+      background: #121212;
+      border: 1px solid rgba(168, 85, 247, 0.12);
+      border-radius: 12px;
+      max-height: 300px;
+      overflow-y: auto;
+      padding: 16px;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #ccc;
+      margin-bottom: 14px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .summary-box::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .summary-box::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .summary-box::-webkit-scrollbar-thumb {
+      background: rgba(168, 85, 247, 0.2);
+      border-radius: 3px;
+    }
+
+    /* ---- SETTINGS PANEL ---- */
+    .settings-group {
+      margin-bottom: 20px;
+    }
+
+    .settings-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .provider-cards {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .provider-card {
+      flex: 1;
+      padding: 14px 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+      color: #aaa;
+    }
+
+    .provider-card:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+      color: #fff;
+    }
+
+    .provider-card.selected {
+      background: rgba(62, 166, 255, 0.06);
+      border-color: #3ea6ff;
+      color: #3ea6ff;
+    }
+
+    .provider-card-icon {
+      font-size: 24px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .provider-card-name {
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .provider-card-desc {
+      font-size: 10px;
+      color: #666;
+      margin-top: 2px;
+    }
+
+    .free-badge {
+      display: inline-block;
+      font-size: 9px;
+      background: rgba(74, 222, 128, 0.12);
+      color: #4ade80;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+
+    .guide-box {
+      background: rgba(62, 166, 255, 0.04);
+      border: 1px solid rgba(62, 166, 255, 0.1);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .guide-step {
+      font-size: 12px;
+      color: #999;
+      margin: 3px 0;
+      line-height: 1.5;
+    }
+
+    .guide-step strong {
+      color: #ddd;
+    }
+
+    .guide-step a {
+      color: #3ea6ff;
+      text-decoration: none;
+    }
+
+    .guide-step a:hover {
+      text-decoration: underline;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 11px 40px 11px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      color: #f1f1f1;
+      font-size: 12px;
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-field:focus {
+      border-color: #3ea6ff;
+    }
+
+    .input-field::placeholder {
+      color: #555;
+    }
+
+    .input-toggle {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #666;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .key-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      margin-top: 8px;
+    }
+
+    .key-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .key-dot.active {
+      background: #4ade80;
+      box-shadow: 0 0 4px rgba(74, 222, 128, 0.4);
+    }
+
+    .key-dot.inactive {
+      background: #666;
+    }
+
+    /* ---- ACTIONS ---- */
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 22px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: #3ea6ff;
+      color: #0d0d0d;
+    }
+
+    .btn-primary:hover {
+      background: #68baff;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.07);
+      color: #ccc;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      color: #fff;
+    }
+
+    .btn-accent:hover {
+      background: linear-gradient(135deg, #6d28d9, #9333ea);
+    }
+
+    .btn-save {
+      background: #4ade80;
+      color: #0d0d0d;
+    }
+
+    .btn-save:hover {
+      background: #22c55e;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.1);
+      color: #ef4444;
+    }
+
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.2);
+    }
+
+    /* ---- FOOTER ---- */
+    .footer {
+      text-align: center;
+      padding: 12px 20px 16px;
+      font-size: 10px;
+      color: #444;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .footer a {
+      color: #3ea6ff;
+      text-decoration: none;
+    }
+
+    /* ---- TOAST ---- */
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: #4ade80;
+      color: #0d0d0d;
+      padding: 8px 22px;
+      border-radius: 22px;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HEADER -->
+  <div class="header">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="DScript">
+      <h1>DScript</h1>
+    </div>
+    <div class="header-right">
+      <span class="version">v2.0</span>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" data-tab="transcript">📄 Transcript</button>
+    <button class="tab tab-ai" data-tab="summary">✨ AI Summary</button>
+    <button class="tab" data-tab="settings">⚙️ Settings</button>
+  </div>
+
+  <!-- TRANSCRIPT TAB -->
+  <div class="tab-panel active" id="panel-transcript">
+    <div class="empty" id="transcript-empty">
+      <img src="images/transcript.png" alt="">
+      <h3>No Transcript Yet</h3>
+      <p>Navigate to a YouTube video and click<br><strong>Transcribe</strong> to get started.</p>
+    </div>
+    <div id="transcript-content" style="display:none;">
+      <div class="video-card">
+        <p class="video-card-title" id="t-title"></p>
+        <div class="video-card-meta">
+          <span id="t-words">—</span>
+          <span id="t-lang">—</span>
+        </div>
+      </div>
+      <div class="transcript-box" id="t-box"></div>
+      <div class="actions">
+        <button class="btn btn-secondary" id="t-copy-raw">Text Only</button>
+        <button class="btn btn-primary" id="t-copy-ts">Copy with Timestamps</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUMMARY TAB -->
+  <div class="tab-panel" id="panel-summary">
+    <div class="empty" id="summary-empty">
+      <img src="images/summarize.png" alt="">
+      <h3>AI Summary</h3>
+      <p>Transcribe a video first, then use<br><strong>✨ Summarize with AI</strong> to generate<br>a smart summary in
+        seconds.</p>
+    </div>
+    <div id="summary-content" style="display:none;">
+      <div class="video-card">
+        <p class="video-card-title" id="s-title"></p>
+      </div>
+      <div class="summary-box" id="s-box"></div>
+      <div class="actions">
+        <button class="btn btn-accent" id="s-copy">Copy Summary</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS TAB -->
+  <div class="tab-panel" id="panel-settings">
+    <div class="settings-group">
+      <p class="settings-label">AI Provider</p>
+      <div class="provider-cards">
+        <div class="provider-card selected" data-provider="gemini" id="card-gemini">
+          <span class="provider-card-icon">💎</span>
+          <span class="provider-card-name">Gemini<span class="free-badge">Free</span></span>
+          <span class="provider-card-desc">Google AI</span>
+        </div>
+        <div class="provider-card" data-provider="openai" id="card-openai">
+          <span class="provider-card-icon">🤖</span>
+          <span class="provider-card-name">OpenAI</span>
+          <span class="provider-card-desc">GPT-4o Mini</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <p class="settings-label">API Key</p>
+      <div class="guide-box" id="s-guide">
+        <p class="guide-step">1. Go to <a href="https://aistudio.google.com/apikey" target="_blank">Google AI Studio</a>
+        </p>
+        <p class="guide-step">2. Click <strong>"Create API Key"</strong></p>
+        <p class="guide-step">3. Copy & paste below</p>
+      </div>
+      <div class="input-group">
+        <input type="password" class="input-field" id="s-key" placeholder="Paste your API key here..."
+          autocomplete="off" spellcheck="false">
+        <button class="input-toggle" id="s-toggle">👁</button>
+      </div>
+      <div class="key-status" id="s-status">
+        <div class="key-dot inactive" id="s-dot"></div>
+        <span id="s-status-text">No key configured</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-danger" id="s-clear" style="display:none;">Clear Key</button>
+      <button class="btn btn-save" id="s-save">Save Settings</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    Built by <a href="#">Adewuyi Abayomi Daniel</a>
+  </div>
+
+  <div class="toast" id="toast">✅ Copied!</div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>

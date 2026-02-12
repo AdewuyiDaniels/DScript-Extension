@@ -1,0 +1,425 @@
+/* ============================================================
+   DScript v2 - Premium Professional Styles
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Root */
+#dscript-root {
+  position: fixed;
+  top: 72px;
+  right: 16px;
+  z-index: 2147483647;
+  font-family: 'Inter', 'Roboto', Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Modal */
+.dscript-modal {
+  background: #161616;
+  color: #f1f1f1;
+  border-radius: 18px;
+  width: 370px;
+  box-shadow:
+    0 16px 48px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+  animation: dscript-slideIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dscript-modal.dscript-exit {
+  animation: dscript-slideOut 0.3s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes dscript-slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dscript-slideOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.96);
+  }
+}
+
+/* Header */
+.dscript-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px 10px;
+}
+
+.dscript-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dscript-logo {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+}
+
+.dscript-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.03em;
+}
+
+.dscript-badge {
+  font-size: 9px;
+  font-weight: 700;
+  color: #a855f7;
+  background: rgba(168, 85, 247, 0.15);
+  padding: 2px 7px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.dscript-close {
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 50%;
+  line-height: 1;
+  transition: all 0.15s;
+}
+
+.dscript-close:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+/* Hero image */
+.dscript-hero {
+  display: flex;
+  justify-content: center;
+  padding: 4px 18px 8px;
+}
+
+.dscript-hero-img {
+  width: 80px;
+  height: 80px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+/* Video info */
+.dscript-video-info {
+  padding: 0 18px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.dscript-video-title {
+  font-size: 12px;
+  color: #888;
+  margin: 0;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Body */
+.dscript-body {
+  padding: 12px 18px 6px;
+}
+
+.dscript-text {
+  margin: 0;
+  font-size: 14px;
+  color: #ccc;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.dscript-text.dscript-success {
+  color: #4ade80;
+}
+
+.dscript-text.dscript-error {
+  color: #ff6b6b;
+}
+
+/* Summary preview */
+.dscript-summary-preview {
+  margin-top: 10px;
+  padding: 12px;
+  background: rgba(168, 85, 247, 0.06);
+  border: 1px solid rgba(168, 85, 247, 0.15);
+  border-radius: 10px;
+  font-size: 12px;
+  color: #bbb;
+  line-height: 1.6;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+/* Meta */
+.dscript-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 4px 18px 8px;
+}
+
+.dscript-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #777;
+  font-weight: 500;
+}
+
+.dscript-meta-item svg {
+  opacity: 0.5;
+}
+
+/* Footer */
+.dscript-footer {
+  display: flex;
+  gap: 8px;
+  padding: 6px 18px 18px;
+}
+
+.dscript-footer-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.dscript-footer-grid .dscript-btn-full {
+  grid-column: 1 / -1;
+}
+
+/* Buttons */
+.dscript-btn {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 22px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.dscript-btn:active {
+  transform: scale(0.96);
+}
+
+.dscript-btn-primary {
+  background: #3ea6ff;
+  color: #0d0d0d;
+  flex: 1;
+}
+
+.dscript-btn-primary:hover {
+  background: #68baff;
+}
+
+.dscript-btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ddd;
+  flex: 1;
+}
+
+.dscript-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.dscript-btn-ghost {
+  background: transparent;
+  color: #999;
+  flex: 0;
+  padding: 10px 12px;
+}
+
+.dscript-btn-ghost:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.dscript-btn-accent {
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  color: #fff;
+  flex: 1;
+}
+
+.dscript-btn-accent:hover {
+  background: linear-gradient(135deg, #6d28d9, #9333ea);
+}
+
+.dscript-btn-full {
+  flex: 1;
+}
+
+/* Spinner */
+.dscript-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  border-top-color: #3ea6ff;
+  border-radius: 50%;
+  animation: dscript-spin 0.7s linear infinite;
+}
+
+@keyframes dscript-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================================
+   API KEY SETUP FORM
+   ============================================================ */
+
+.dscript-setup {
+  padding: 0 18px 4px;
+}
+
+.dscript-provider-select {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.dscript-provider-btn {
+  flex: 1;
+  padding: 10px 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  color: #aaa;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.dscript-provider-btn:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.dscript-provider-btn.dscript-provider-active {
+  background: rgba(62, 166, 255, 0.08);
+  border-color: #3ea6ff;
+  color: #3ea6ff;
+}
+
+.dscript-provider-icon {
+  font-size: 16px;
+}
+
+.dscript-free-tag {
+  font-size: 9px;
+  background: rgba(74, 222, 128, 0.15);
+  color: #4ade80;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.dscript-guide {
+  margin: 10px 0;
+}
+
+.dscript-guide-step {
+  font-size: 12px;
+  color: #999;
+  margin: 4px 0;
+  padding-left: 4px;
+  line-height: 1.5;
+}
+
+.dscript-guide-step strong {
+  color: #ddd;
+}
+
+.dscript-link {
+  color: #3ea6ff;
+  text-decoration: none;
+}
+
+.dscript-link:hover {
+  text-decoration: underline;
+}
+
+.dscript-input-group {
+  position: relative;
+  margin: 10px 0 4px;
+}
+
+.dscript-input {
+  width: 100%;
+  padding: 10px 40px 10px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: #f1f1f1;
+  font-size: 12px;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.dscript-input:focus {
+  border-color: #3ea6ff;
+}
+
+.dscript-input::placeholder {
+  color: #555;
+}
+
+.dscript-input-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px;
+}

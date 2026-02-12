@@ -1,0 +1,17 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+
+# Build artifacts
+*.zip
+*.py
+__pycache__/
+
+# Temporary
+*.log
+*.tmp
